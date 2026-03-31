@@ -1,0 +1,174 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "share": "disabled",
+  "provider": {
+    "qwenlocal": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Qwen3 (vLLM @ code-assist)",
+      "options": {
+        "baseURL": "http://code-assist.ssigroup.io/v1"
+      },
+      "models": {
+        "qwen3-coder": {
+          "name": "Qwen3 Coder 30B A3B (vLLM)"
+        }
+      }
+    },
+    "Qwen3.5": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Chip's Pet Qwen 3.5",
+      "options": {
+        "baseURL": "http://chat.qwen.ssigroup.io/v1"
+      },
+      "models": {
+        "Qwen/Qwen3.5-35B-A3B-FP8": {
+          "name": "Qwen 3.5 35B A3B FP8 (SSI)"
+        }
+      }
+    },
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (10.140.1.13)",
+      "options": {
+        "baseURL": "http://10.140.1.13:11434/v1"
+      },
+      "models": {
+        "qwen2.5-coder:32b": {
+          "name": "Qwen2.5 Coder 32B (Ollama)"
+        },
+        "mistral-nemo:latest": {
+          "name": "Mistral Nemo 12B (Ollama)"
+        },
+        "deepseek-r1:32b": {
+          "name": "DeepSeek R1 32B (Ollama)"
+        }
+      }
+    },
+    "azure": {
+      "npm": "@ai-sdk/azure",
+      "name": "Azure OpenAI (SSI)",
+      "options": {
+        // Let the adapter build: https://<resource>.openai.azure.com/openai/v1/
+        "resourceName": "brent-schneeman-8052-resource"
+        // If you ever need a preview: "apiVersion": "2025-04-01-preview"
+      },
+      "models": {
+        // Keys here must match your Azure DEPLOYMENT NAMES exactly
+        "gpt-5.1-codex": {
+          "name": "GPT‑5.1 Codex (Azure)"
+        },
+        "gpt-5.2-codex": {
+          "name": "GPT‑5.2 Codex (Azure)"
+        }
+      }
+    }
+  },
+  "permission": {
+    "edit": "ask",
+    "bash": "ask",
+    "webfetch": "deny"
+  },
+  "model": "azure/gpt-5.1-codex",
+  "small_model": "ollama/mistral-nemo:latest",
+  "agent": {
+    "build": {
+      "enabled": "false"
+    },
+    "plan": {
+      "enabled": "false"
+    },
+    "ssi-build": {
+      "description": "Primary build agent (supports Qwen and GPT-5.1)",
+      "default_model": "azure/gpt-5.1-codex",
+      "models": [
+        "azure/gpt-5.2-codex",
+        "azure/gpt-5.1-codex",
+        "qwenlocal/qwen3-coder"
+      ],
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "*": "allow",
+          "git push": "ask",
+          "terraform *": "deny"
+        },
+        "webfetch": "ask"
+      }
+    },
+    "ssi-plan": {
+      "description": "Planning/analysis agent (Qwen or GPT-5.1)",
+      "models": [
+        "qwenlocal/qwen3-coder",
+        "azureopenai/gpt-5.1"
+      ],
+      "permission": {
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "ask"
+      }
+    }
+  },
+  "mcp": {
+    "postgres": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "/bin/bash",
+        "-lc",
+        "cd /Users/Brent.Schneeman/projects/ssigroup/ado/AI.PoC/edagent && ./run-postgres-mcp.sh"
+      ],
+      "timeout": 8000
+    },
+    "duckdb_local": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "uvx",
+        "mcp-server-duckdb",
+        "--db-path",
+        "./data/trackstat.duckdb",
+        "--keep-connection"
+      ],
+      "environment": {
+        "PYTHONUNBUFFERED": "1"
+      },
+      "timeout": 8000
+    },
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true
+    },
+    "local-faiss-mcp": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-m",
+        "local_faiss_mcp",
+        "--index-dir",
+        "./.vector_store"
+      ]
+    },
+    "mcp-clickhouse": {
+      "type": "local",
+      "command": [
+        "uv",
+        "run",
+        "--with",
+        "mcp-clickhouse",
+        "mcp-clickhouse"
+      ],
+      "environment": {
+        "CLICKHOUSE_HOST": "dev-clickhouse.ssird.corp",
+        "CLICKHOUSE_PORT": "8123",
+        "CLICKHOUSE_SECURE": "false",
+        "CLICKHOUSE_VERIFY": "false",
+        "CLICKHOUSE_CONNECT_TIMEOUT": "300",
+        "CLICKHOUSE_SEND_RECEIVE_TIMEOUT": "300"
+      }
+    }
+  }
+}
