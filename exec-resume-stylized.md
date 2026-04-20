@@ -37,9 +37,10 @@ AI and machine learning executive with 20+ years of experience building high-per
 
 **SSI** \hfill **Sr. VP of AI** \hfill **July 2025 - Present**
 
-- Scaled AI and Engineering headcount 5x (from 1 to 5) within the first 60 days to meet aggressive product delivery milestones.
-- Named co-inventor with the CEO and CIO on a foundational SSI patent, directly strengthening the company's long-term competitive advantage.
-- Spearhead modernization of patient-identity architecture by implementing a streamlined Enterprise Master Patient Index (EMPI) that identified and merged an additional 7% of records as the same person, increasing confidence that the remaining 93% represent truly distinct individuals.
+- **Large-Scale Vector Architecture:** Architected a patient-identity pipeline to process and cluster a 300M vector dataset; transitioned the stack from commodity hardware to GPU-accelerated Milvus to move from a 12-month processing window to rapid, iterative experimentation.
+- **Precision/Recall Optimization:** Leading the calibration between "rapid completion" and "business-useful" accuracy by managing quantization trade-offs; currently optimizing the pipeline to achieve full-scale processing in 4–5 weeks while maintaining high-fidelity results.
+- **API Modernization:** Developing the technical harness to transition batch-heavy legacy processes into near-synchronous APIs, enabling real-time identity resolution at enterprise scale.
+- **Strategic IP \& Scaling:** Named co-inventor on a foundational SSI patent with the CEO and CIO while scaling the AI/Engineering team 5x within the first 60 days to hit aggressive delivery milestones.
 
 **THOUGHT AND MEMORY LLC** \hfill **Principal AI Consultant** \hfill **Sept 2022 - June 2025**
 
@@ -60,8 +61,9 @@ AI and machine learning executive with 20+ years of experience building high-per
 
 **HOMEAWAY (EXPEDIA GROUP)** \hfill **Senior Director, Data Science** \hfill **June 2010 - Dec 2017**
 
+- **Global Payment Infrastructure:** Architected a global payment gateway routing $3 Billion in annual TPV across multiple international providers while maintaining 99.99% availability and PCI compliance.
+- **Secure Architecture:** Designed a secure 'payment island' architecture for multi-tenant SaaS environments, ensuring strict data isolation and SOX/PCI compliance for 30+ enterprise brands.
 - Built the Data Science function from inception, scaling the team to 25 PhD-level scientists and engineers.
-- Led the Orders and Payments Platform organization, managing services that handled the majority of company revenue.
 
 **PAYPAL \& VISA** \hfill **Principal Engineer / Manager** \hfill **2000 - 2010**
 
@@ -70,8 +72,8 @@ AI and machine learning executive with 20+ years of experience building high-per
 
 \ressection{Education and Advisory}
 
-**Advisory Board Member:** UT Austin, McCombs School of Business (MSBA) \hfill **2015 - Present**  
-**BS, Electrical Engineering:** University of Southern California  
+**Advisory Board Member:** UT Austin, McCombs School of Business (MSBA) \hfill **2015 - Present**
+**BS, Electrical Engineering:** University of Southern California
 **BA, Mathematics:** Carroll College
 
 \ressection{Patents}

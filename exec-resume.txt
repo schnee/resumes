@@ -14,9 +14,10 @@ Tools: Python, R, SQL, PyTorch, Keras, AWS (SageMaker), Kubernetes, Snowflake
 PROFESSIONAL EXPERIENCE
 
 SSI | Sr. VP of AI | July 2025 - Present
-- Scaled AI and Engineering headcount 5x (from 1 to 5) within the first 60 days to meet aggressive product delivery milestones.
-- Named co-inventor with the CEO and CIO on a foundational SSI patent, directly strengthening the company's long-term competitive advantage.
-- Spearhead modernization of patient-identity architecture by implementing a streamlined Enterprise Master Patient Index (EMPI) that identified and merged an additional 7% of records as the same person, increasing confidence that the remaining 93% represent truly distinct individuals.
+- Large-Scale Vector Architecture: Architected a patient-identity pipeline to process and cluster a $300 vector dataset; transitioned the stack from commodity hardware to GPU-accelerated Milvus to move from a 12-month processing window to rapid, iterative experimentation.
+- Precision/Recall Optimization: Leading the calibration between "rapid completion" and "business-useful" accuracy by managing quantization trade-offs; currently optimizing the pipeline to achieve full-scale processing in 4–5 weeks while maintaining high-fidelity results.
+- API Modernization: Developing the technical harness to transition batch-heavy legacy processes into near-synchronous APIs, enabling real-time identity resolution at enterprise scale.
+-Strategic IP & Scaling: Named co-inventor on a foundational SSI patent with the CEO and CIO while scaling the AI/Engineering team 5x within the first 60 days to hit aggressive delivery milestones .
 
 THOUGHT AND MEMORY LLC | Principal AI Consultant | Sept 2022 - June 2025
 - Directed AI strategy for PMG to connect ad content with KPI performance, leveraging GenAI and classical ML to evolve customer-facing technology.
